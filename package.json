@@ -1,0 +1,8 @@
+{
+  "name": "idea-plot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IDEA PLOT - AI-powered final-year project discovery for college students",
+  "scripts": { "scan": "node ../tools/set-key.js --scan ." },
+  "engines": { "node": ">=18" }
+}
