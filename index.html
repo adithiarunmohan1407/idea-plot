@@ -266,7 +266,7 @@ body.locked #view-details,body.locked #view-profile,body.locked #view-onboarding
         </div>
         <div class="feat">
           <div><b>🎯 Personalized</b>Recommendations matched to your course &amp; domain.</div>
-          <div><b>🤖 IDEA BOT</b>Powered by Gemini / Claude — explains, compares &amp; improves ideas. IDEA PLOT topics only.</div>
+          <div><b>🤖 IDEA BOT</b>Powered by Gemini — explains, compares &amp; improves ideas. IDEA PLOT topics only.</div>
           <div><b>❤️ Shortlist</b>Save ideas — they stay in your account.</div>
           <div><b>🗺️ Roadmaps</b>Step-by-step direction, without spoon-feeding code.</div>
         </div>
@@ -279,24 +279,24 @@ body.locked #view-details,body.locked #view-profile,body.locked #view-onboarding
         </div>
         <!-- LOGIN FORM -->
         <form id="formLogin" onsubmit="doLogin(event)">
-          <div class="field"><label>Email Address</label><input type="email" id="liEmail" placeholder="you@college.edu" required></div>
-          <div class="field"><label>Password</label><input type="password" id="liPass" placeholder="••••••••" required></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><label style="font-size:13px;color:var(--muted)"><input type="checkbox" checked> Remember me</label><button type="button" class="link" onclick="openModal('modalForgot')">Forgot password?</button></div>
+          <div class="field"><label>Email Address</label><input type="email" id="liEmail" placeholder="you@college.edu" autocomplete="email" required></div>
+          <div class="field"><label>Password</label><input type="password" id="liPass" placeholder="••••••••" autocomplete="current-password" required></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><label style="font-size:13px;color:var(--muted)"><input type="checkbox" id="liRemember" checked> Remember me</label><button type="button" class="link" onclick="openModal('modalForgot')">Forgot password?</button></div>
           <button class="btn btn-grad" style="width:100%">Login to IDEA PLOT →</button>
         </form>
         <!-- REGISTER FORM -->
         <form id="formReg" class="hidden" onsubmit="doRegister(event)">
           <div class="field"><label>Full Name</label><input id="rgName" placeholder="e.g. Ananya Sharma" required></div>
-          <div class="field"><label>Email Address</label><input type="email" id="rgEmail" placeholder="you@college.edu" required></div>
-          <div class="field"><label>Password</label><input type="password" id="rgPass" placeholder="Min. 6 characters" required minlength="6"></div>
-          <div class="field"><label>Confirm Password</label><input type="password" id="rgPass2" placeholder="Repeat password" required></div>
+          <div class="field"><label>Email Address</label><input type="email" id="rgEmail" placeholder="you@college.edu" autocomplete="email" required></div>
+          <div class="field"><label>Password</label><input type="password" id="rgPass" placeholder="Min. 8 characters" autocomplete="new-password" required minlength="8" maxlength="128"></div>
+          <div class="field"><label>Confirm Password</label><input type="password" id="rgPass2" placeholder="Repeat password" autocomplete="new-password" required maxlength="128"></div>
           <button class="btn btn-grad" style="width:100%">Create Account →</button>
         </form>
         <div class="divider">OR CONTINUE WITH</div>
         <button class="google-btn" onclick="googleLogin()"><span style="font-weight:900;color:#4285F4">G</span> Continue with Google</button>
-        <p style="text-align:center;color:var(--muted);font-size:11.5px;margin-top:9px">Any Google / Gmail or Google Workspace ID works — no password needed.</p>
+        <p style="text-align:center;color:var(--muted);font-size:11.5px;margin-top:9px">Google sign-in is available when the site owner enables it.</p>
         <div class="demo-box" style="text-align:center">🔐 <b>New here?</b> Create your free account in under a minute — switch to the <b>Register</b> tab above.</div>
-        <p style="text-align:center;color:var(--muted);font-size:11.5px;margin-top:14px">🔒 Secure authentication · JWT-ready architecture · See README for Firebase / MongoDB setup</p>
+        <p style="text-align:center;color:var(--muted);font-size:11.5px;margin-top:14px">🔒 Accounts and saved progress work across devices. If you registered before this update, register once again.</p><p id="authStatus" style="text-align:center;color:#FCD34D;font-size:11.5px;margin-top:8px" aria-live="polite"></p>
       </div>
     </div>
   </div>
@@ -381,7 +381,7 @@ body.locked #view-details,body.locked #view-profile,body.locked #view-onboarding
           <h3 style="font-size:19px;margin:10px 0 5px">Generate brand-new project ideas with AI</h3>
           <p id="aiGenSub" style="color:var(--muted);font-size:13px;line-height:1.6;margin:0">Fresh ideas generated live for your domain — not from the built-in catalogue.</p>
         </div>
-        <button class="btn btn-pink btn-sm" onclick="openAiGenHelp()">🔑 AI key setup</button>
+        <button class="btn btn-pink btn-sm" onclick="openAiGenHelp()">ℹ️ AI help</button>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px">
         <select id="genDomain" style="flex:1;min-width:200px;background:rgba(0,0,0,.35);border:1px solid var(--border);color:#fff;border-radius:12px;padding:11px 13px;font-size:13.5px;font-weight:700"></select>
@@ -447,8 +447,7 @@ body.locked #view-details,body.locked #view-profile,body.locked #view-onboarding
   <div class="chat-head"><div class="ava">🤖</div><div style="flex:1"><b>IDEA BOT</b><span id="botEngineLabel">Built-in Smart AI · IDEA PLOT topics only 🔒</span></div><button onclick="toggleChat(false)" style="background:rgba(255,255,255,.18);border:none;color:#fff;width:32px;height:32px;border-radius:9px;font-weight:900">✕</button></div>
   <div id="aiStrip" style="padding:6px 11px;border-bottom:1px solid var(--border);display:flex;gap:7px;align-items:center;background:rgba(0,0,0,.2);flex:0 0 auto">
     <span id="aiStripLabel" style="font-size:11px;font-weight:800;color:#A5B4FC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">🤖 Built-in</span>
-    <button type="button" id="aiAdminBtn" onclick="openSharedKeyAdmin()" title="Manage the shared API key" style="display:none;margin-left:auto;background:rgba(124,58,237,.2);border:1px solid rgba(124,58,237,.5);color:#DDD6FE;border-radius:7px;padding:3px 7px;font-size:10.5px;font-weight:800;flex:0 0 auto">🔑</button>
-    <button type="button" id="aiTestBtn" onclick="testAiKey()" title="Test the AI connection" style="margin-left:auto;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.45);color:#6EE7B7;border-radius:7px;padding:3px 7px;font-size:10.5px;font-weight:800;flex:0 0 auto">🔌</button>
+    <button type="button" id="aiTestBtn" onclick="testAiKey()" title="Check server AI status" style="margin-left:auto;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.45);color:#6EE7B7;border-radius:7px;padding:3px 7px;font-size:10.5px;font-weight:800;flex:0 0 auto">🔌</button>
   </div>
   <div id="aiTestResult" style="display:none;font-size:11px;line-height:1.5;border-bottom:1px solid var(--border);background:rgba(0,0,0,.3);padding:7px 11px;color:#E2E8F0"></div>
   <div id="aiOwnerNote" style="display:none"></div>
@@ -459,10 +458,17 @@ body.locked #view-details,body.locked #view-profile,body.locked #view-onboarding
 
 <!-- FORGOT MODAL -->
 <div class="modal-bg" id="modalForgot"><div class="modal">
-  <h3 style="font-size:20px;margin-bottom:6px">🔑 Forgot Password</h3><p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin-bottom:16px">Enter your registered email. In production this sends a secure reset link via Firebase Auth / email service. For this demo, your reset code is shown below.</p>
-  <div class="field"><label>Email Address</label><input type="email" id="fpEmail" placeholder="you@college.edu"></div>
-  <div id="fpResult"></div>
-  <div style="display:flex;gap:9px;margin-top:16px"><button class="btn btn-grad" style="flex:1" onclick="forgotPass()">Send Reset Code</button><button class="btn btn-ghost" onclick="closeModal('modalForgot')">Close</button></div>
+  <h3 style="font-size:20px;margin-bottom:6px">🔑 Forgot Password</h3><p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin-bottom:16px">Enter your registered email to receive a secure reset link. The site owner must enable email delivery.</p>
+  <div class="field"><label>Email Address</label><input type="email" id="fpEmail" placeholder="you@college.edu" autocomplete="email"></div>
+  <div id="fpResult" aria-live="polite"></div>
+  <div style="display:flex;gap:9px;margin-top:16px"><button class="btn btn-grad" style="flex:1" onclick="forgotPass()">Send reset link</button><button class="btn btn-ghost" onclick="closeModal('modalForgot')">Close</button></div>
+</div></div>
+<div class="modal-bg" id="modalReset"><div class="modal">
+  <h3 style="font-size:20px;margin-bottom:6px">🔑 Set a new password</h3><p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin-bottom:16px">Use at least 8 characters. This link can be used only once.</p>
+  <div class="field"><label>New Password</label><input type="password" id="rpPass" autocomplete="new-password" minlength="8" maxlength="128"></div>
+  <div class="field"><label>Confirm Password</label><input type="password" id="rpPass2" autocomplete="new-password" minlength="8" maxlength="128"></div>
+  <div id="rpResult" aria-live="polite"></div>
+  <div style="display:flex;gap:9px;margin-top:16px"><button class="btn btn-grad" style="flex:1" onclick="resetPassword()">Update password</button><button class="btn btn-ghost" onclick="closeModal('modalReset')">Close</button></div>
 </div></div>
 
 <!-- COMPARE MODAL -->
@@ -479,71 +485,13 @@ body.locked #view-details,body.locked #view-profile,body.locked #view-onboarding
   <button onclick="toggleChat(true)"><span>🤖</span>Bot</button>
 </nav>
 
-<div class="modal-bg" id="modalSharedKey"><div class="modal">
-  <h3 style="font-size:19px;margin-bottom:6px">🔑 Shared AI key (site owner only)</h3><p style="font-size:11.5px;color:#FCD34D;line-height:1.5;margin:0 0 10px;font-weight:700">⚠️ This browser-only mode only works on this browser profile. To make the key permanent for every visitor, use <b>📋 Copy blob</b> → paste into index.html (Method A), or run the backend (Method B).</p>
-  <p style="color:var(--muted);font-size:13px;line-height:1.65;margin-bottom:12px">Paste <b>one</b> Gemini or Claude key here. Every student will then use AI automatically — they never see it, never enter one, and cannot remove it. Manage or replace it anytime from this panel.</p>
-  <div id="skStatus" style="font-size:12.5px;line-height:1.6;background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:12px"></div>
-  <div id="skBlobOut" style="display:none;margin-bottom:12px">
-    <p style="color:var(--muted);font-size:11.5px;line-height:1.6;margin-bottom:6px">Paste this <b>blob</b> (not the key) into <code style="color:#fff">const _SK_BLOB = "..."</code> inside index.html so every visitor gets AI without touching the admin panel:</p>
-    <textarea id="skBlob" readonly rows="3" style="width:100%;font-family:ui-monospace,monospace;font-size:10.5px;background:rgba(0,0,0,.4);border:1px solid var(--border);color:#A5F3FC;border-radius:9px;padding:9px;resize:vertical"></textarea>
-  </div>
-  <div class="field"><label>Engine</label>
-    <select id="skEngine" style="width:100%;background:rgba(0,0,0,.35);border:1px solid var(--border);color:#fff;border-radius:11px;padding:10px 12px;font-size:13.5px;font-weight:700">
-      <option value="gemini">✨ Google Gemini (free tier friendly)</option>
-      <option value="claude">🧠 Anthropic Claude</option>
-    </select></div>
-  <div class="field"><label>API key</label><input id="skValue" type="password" autocomplete="off" spellcheck="false" placeholder="Paste the key — stored encrypted"></div>
-  <div style="display:flex;gap:9px;margin-top:14px;flex-wrap:wrap">
-    <button class="btn btn-grad" style="flex:1;min-width:150px" onclick="saveSharedKey()">Save for all users</button>
-    <button class="btn btn-ghost" onclick="copyBlob()">📋 Copy blob (for the file)</button>
-    <button class="btn btn-ghost" onclick="removeSharedKey()">Remove key</button>
-    <button class="btn btn-ghost" onclick="closeModal('modalSharedKey')">Close</button>
-  </div>
-  <p style="color:var(--muted);font-size:11.5px;line-height:1.6;margin-top:14px">🔒 The key is <b>sealed</b> (never stored as plaintext) before it touches browser storage, and it is never rendered into the page, put in an input, or shown to students. For the strongest option use <b>📋 Copy blob</b> and bake it into the file.<br><br>⚠️ <b style="color:#FCD34D">Be realistic:</b> in a single-file site the browser must hold the key to call Gemini, so a determined user can still see the outgoing request in DevTools → Network. Sealing protects the <i>stored</i> value, not the live traffic. For genuine secrecy, put the key on a server — <code>backend/routes/ai.js</code> already does exactly this and never sends keys to the client.</p>
-</div></div>
-
-<div class="modal-bg" id="modalGoogle"><div class="modal">
-  <div style="display:flex;align-items:center;gap:11px;margin-bottom:6px"><span style="width:36px;height:36px;border-radius:10px;background:#fff;display:grid;place-items:center;font-weight:900;font-size:19px;color:#4285F4">G</span><h3 style="font-size:19px">Sign in with Google</h3></div>
-  <p style="color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:14px">Choose the Google account you want to use for IDEA PLOT. Your name and course go with your account, so you can log back in anytime with the same Google email.</p>
-  <div id="gAcctList"></div>
-  <button class="g-acct" onclick="gShowForm()" style="border-style:dashed"><span class="g-av" style="background:rgba(255,255,255,.1)">＋</span><div class="g-meta"><b>Use another account</b><span>Enter a different Google email ID</span></div></button>
-  <div id="gForm" class="hidden" style="margin-top:4px">
-    <div class="g-or">ENTER YOUR GOOGLE ID</div>
-    <div class="field" style="margin-top:10px"><label>Google Email ID</label><input type="email" id="gEmail" placeholder="yourname@gmail.com" autocomplete="email"></div>
-    <div class="field"><label>Full Name <span style="color:var(--muted);font-weight:600">(first-time users only)</span></label><input id="gName" placeholder="e.g. Ananya Sharma" autocomplete="name"></div>
-    <button class="btn btn-grad" style="width:100%;margin-top:4px" onclick="googleSignIn()">Continue with this Google account →</button>
-  </div>
-  <p style="color:var(--muted);font-size:11.5px;line-height:1.6;margin-top:15px">🔒 <b>Demo mode:</b> this simulates Google Sign-In inside your browser — no password is needed and nothing is sent to Google. For production, enable the Google provider in Firebase Authentication and set <code style="color:#fff">FIREBASE_*</code> keys (see README → Google Auth Setup).</p>
-  <button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="closeModal('modalGoogle')">Cancel</button>
-</div></div>
-
 <div class="modal-bg" id="modalAiHelp"><div class="modal">
-  <h3 style="font-size:20px;margin-bottom:8px">✨ Connect Gemini or Claude — complete setup</h3>
-  <p style="color:var(--muted);font-size:13.5px;line-height:1.7">IDEA BOT and the AI Idea Generator both use this one key. The built-in engine keeps working without any key.</p>
-
-  <div style="background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:12px;padding:13px 15px;margin:13px 0;font-size:13.5px;line-height:1.85">
-    <b style="color:#67E8F9">Option A · Google Gemini (free tier)</b><br>
-    1. Open <b>aistudio.google.com/apikey</b> and sign in with a Google account<br>
-    2. Click <b>Create API key</b> → copy it (starts with <code>AIza…</code>)<br>
-    3. In the IDEA BOT panel 🔝 choose <b>✨ Google Gemini</b>, paste the key, press <b>Save</b><br>
-    4. Press <b>🔌 Test connection</b> — you should see “Connected ✓”<br><br>
-    <b style="color:#F9A8D4">Option B · Anthropic Claude</b><br>
-    1. Open <b>console.anthropic.com</b> → API Keys → Create key (starts with <code>sk-ant-…</code>)<br>
-    2. Billing must be enabled on that account, or every call returns 400/429<br>
-    3. Choose <b>🧠 Anthropic Claude</b>, paste, Save, then Test connection
-  </div>
-
-  <p style="color:var(--muted);font-size:12.5px;line-height:1.65"><b style="color:#fff">Model names:</b> IDEA PLOT auto-tries current models (Gemini 3.5 Flash → 3.8 Flash; Claude Sonnet 5.5 → Sonnet 5 → 4.6) and remembers whichever answered. Old IDs like <code>gemini-1.5-flash</code> and <code>claude-3-5-sonnet</code> are retired by the providers and will fail.</p>
-
-  <p style="color:var(--muted);font-size:12.5px;line-height:1.65;margin-top:10px"><b style="color:#fff">Troubleshooting</b><br>
-  • <b>401/403</b> — key copied with spaces, or the API isn’t enabled for that project<br>
-  • <b>429</b> — rate limit / no billing credit; wait a minute or switch engine<br>
-  • <b>CORS / network error</b> — a browser extension or firewall is blocking the request; try incognito<br>
-  • <b>Works in chat but not generation</b> — press Test connection to see the real error text</p>
-
-  <p style="color:var(--muted);font-size:12.5px;line-height:1.6;margin-top:10px">🔒 <b>Security:</b> for this demo the key is stored only in this browser (localStorage). In production, keys must live on the server — <code style="color:#fff">/api/ai/chat</code> and <code style="color:#fff">/api/ai/generate</code> in the included backend already read <code>GEMINI_API_KEY</code> / <code>ANTHROPIC_API_KEY</code> from env and never expose them to the browser.</p>
+  <h3 style="font-size:20px;margin-bottom:8px">🤖 Server-managed AI</h3>
+  <p style="color:var(--muted);font-size:13.5px;line-height:1.7">IDEA BOT and the AI idea generator use Gemini through the IDEA PLOT server. Students never need to enter or see an API key.</p>
+  <p style="color:var(--muted);font-size:13px;line-height:1.7;margin-top:12px">If AI is unavailable, the site owner should configure <code>GEMINI_API_KEY</code> in Vercel and redeploy. The built-in project catalogue remains available.</p>
   <button class="btn btn-grad" style="width:100%;margin-top:14px" onclick="closeModal('modalAiHelp')">Got it ✓</button>
-</div></div>>
+</div></div>
+<script src="/assets/app-api.js"></script>
 <script>
 /* ================= DATA ================= */
 const COURSES=[
@@ -881,18 +829,47 @@ PROJECTS.forEach(p=>{
 const $=id=>document.getElementById(id);
 const _mem={};let _lsOK=true;try{localStorage.setItem("__t","1");localStorage.removeItem("__t")}catch(e){_lsOK=false}
 const store={get(k,d){try{if(_lsOK){const v=localStorage.getItem(k);return v?JSON.parse(v):(k in _mem?_mem[k]:d)}return k in _mem?_mem[k]:d}catch(e){return k in _mem?_mem[k]:d}},set(k,v){_mem[k]=v;try{if(_lsOK)localStorage.setItem(k,JSON.stringify(v))}catch(e){_lsOK=false}}};
-function seed(){const users=store.get("ip_users",{});
- if(!users["admin@ideaplot.com"]){users["admin@ideaplot.com"]={name:"Site Owner",email:"admin@ideaplot.com",pass:"admin123",google:false};store.set("ip_users",users);}
- if(!users["demo@ideaplot.com"]){users["demo@ideaplot.com"]={name:"Demo Student",email:"demo@ideaplot.com",pass:"demo123",google:false};store.set("ip_users",users);
- store.set("ip_profile_demo@ideaplot.com",{name:"Demo Student",course:"Computer Science and Engineering",year:"Final Year",exp:"Intermediate",domains:["Artificial Intelligence and Machine Learning","Web Development","Computer Vision"]});
- store.set("ip_short_demo@ideaplot.com",[1,26]);store.set("ip_recent_demo@ideaplot.com",[26,5]);}}
-try{seed()}catch(e){console.warn('seed fallback',e)}
-let session=store.get("ip_session",null);
-let profile=null,shortlist=[],recent=[],selectedDomains=new Set(),obCourse="",obYear="",obExp="",pfCourse="",pfYear="",pfExp="",diffFilter="all",compareSel=new Set(),lastViewed=null,chatHistory=[];
+function purgeLegacySecrets(){try{for(const k of Object.keys(localStorage))if(k==="ip_users"||k==="ip_session"||k==="ip_ai_config"||k==="ip_shared_key"||k.startsWith("ip_ai_cfg_"))localStorage.removeItem(k);}catch(e){}}
+purgeLegacySecrets();
+let session=null,accountGeneration=0;
+let profile=null,shortlist=[],recent=[],selectedDomains=new Set(),obCourse="",obYear="",obExp="",pfCourse="",pfYear="",pfExp="",diffFilter="all",compareSel=new Set(),lastViewed=null,chatHistory=[],aiProjects=[];
 const email=()=>session?session.email:null;
 const proj=id=>PROJECTS.find(p=>p.id===+id);
-function loadUserData(){if(!email())return;loadAiConfig();profile=store.get("ip_profile_"+email(),null);aiProjects=store.get("ip_gen_"+email(),[]);shortlist=store.get("ip_short_"+email(),[]);recent=store.get("ip_recent_"+email(),[]);chatHistory=store.get("ip_chat_"+email(),[]);if(profile)selectedDomains=new Set(profile.domains||[]);}
-function persist(){if(!email())return;store.set("ip_profile_"+email(),profile);store.set("ip_short_"+email(),shortlist);store.set("ip_recent_"+email(),recent);store.set("ip_chat_"+email(),chatHistory.slice(-60));}
+const DATA_KEYS={profile:"ip_profile_",shortlist:"ip_short_",recent:"ip_recent_",chat:"ip_chat_",aiProjects:"ip_gen_"};
+let dataBaseline={},pendingPatches={},saveTimer=null,saveChain=Promise.resolve();
+function currentData(){return {profile,shortlist,recent,chat:chatHistory.slice(-60),aiProjects};}
+function cacheData(data){if(!email())return;for(const [key,prefix] of Object.entries(DATA_KEYS))if(key in data)store.set(prefix+email(),data[key]);}
+function legacyData(){const out={};if(!email())return out;for(const [key,prefix] of Object.entries(DATA_KEYS)){const value=store.get(prefix+email(),null);if(value!==null&&value!==undefined)out[key]=value;}return out;}
+function applyData(data){
+ if("profile" in data)profile=data.profile; if("shortlist" in data)shortlist=Array.isArray(data.shortlist)?data.shortlist:[];
+ if("recent" in data)recent=Array.isArray(data.recent)?data.recent:[]; if("chat" in data)chatHistory=Array.isArray(data.chat)?data.chat:[];
+ if("aiProjects" in data)aiProjects=Array.isArray(data.aiProjects)?data.aiProjects:[];
+ if(profile){selectedDomains=new Set(profile.domains||[]);obCourse=profile.course||"";obYear=profile.year||"";obExp=profile.exp||"";}
+ dataBaseline=JSON.parse(JSON.stringify(currentData()));cacheData(data);loadAiProjects();
+}
+function resetAccountState(){profile=null;shortlist=[];recent=[];chatHistory=[];aiProjects=[];selectedDomains=new Set();obCourse="";obYear="";obExp="";pfCourse="";pfYear="";pfExp="";compareSel=new Set();lastViewed=null;dataBaseline={};pendingPatches={};for(let i=PROJECTS.length-1;i>=0;i--)if(PROJECTS[i].ai)PROJECTS.splice(i,1);}
+async function hydrateUser(user,msg){
+ session=user;accountGeneration++;resetAccountState();
+ const legacy=legacyData();let remote={};
+ try{remote=(await IdeaApi.data.get()).data||{};}catch(e){if(e.code!=="AUTH")toast("Could not sync saved data. Please try again.",true);}
+ applyData({...legacy,...remote});
+ const missing={};for(const key of Object.keys(legacy))if(!(key in remote))missing[key]=legacy[key];
+ if(Object.keys(missing).length){try{await IdeaApi.data.patch(missing);}catch(e){toast("Could not import saved data. Please try again.",true);}}
+ afterLogin(msg);
+}
+function flushData(){
+ if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}
+ if(!email()||!Object.keys(pendingPatches).length)return saveChain;
+ const patch=pendingPatches;pendingPatches={};const generation=accountGeneration;
+ saveChain=saveChain.catch(()=>{}).then(async()=>{try{await IdeaApi.data.patch(patch);}catch(e){if(generation===accountGeneration){for(const key of Object.keys(patch))if(JSON.stringify(dataBaseline[key])===JSON.stringify(patch[key]))delete dataBaseline[key];toast("Could not save progress. It is still cached in this browser; try again.",true);}}});
+ return saveChain;
+}
+function persist(){
+ if(!email())return;const data=currentData();cacheData(data);const patch={};
+ for(const key of Object.keys(DATA_KEYS))if(JSON.stringify(data[key])!==JSON.stringify(dataBaseline[key]))patch[key]=data[key];
+ if(!Object.keys(patch).length)return;Object.assign(pendingPatches,patch);dataBaseline=JSON.parse(JSON.stringify(data));
+ if(saveTimer)clearTimeout(saveTimer);saveTimer=setTimeout(flushData,250);
+}
 function toast(msg,err){const t=document.createElement("div");t.className="toast"+(err?" err":"");t.textContent=msg;$("toasts").appendChild(t);setTimeout(()=>{t.style.opacity="0";t.style.transition=".4s";setTimeout(()=>t.remove(),400)},3400);}
 function loader(on){$("loader").classList.toggle("on",on);}
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -900,6 +877,8 @@ function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 const APP_VIEWS=["dashboard","discover","shortlist","details","profile","onboarding","domains"];
 function go(view){
  if(!session&&APP_VIEWS.includes(view)){view="login";toast("Please log in to view IDEA PLOT.",true);}
+ if(session&&(!profile||!profile.course)&&["dashboard","discover","shortlist","profile","domains"].includes(view))view="onboarding";
+ if(session&&profile&&profile.course&&(!profile.domains||!profile.domains.length)&&["dashboard","discover","shortlist"].includes(view))view="domains";
  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$("view-"+view).classList.add("active");document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav===view));window.scrollTo({top:0,behavior:"smooth"});
  document.body.classList.toggle("locked",view==="login");
  if(view==="dashboard")renderDashboard();if(view==="discover")renderDiscover();if(view==="shortlist")renderShortlist();if(view==="profile")renderProfile();if(view==="domains")renderDomains();if(view==="onboarding")renderOnboarding();}
@@ -907,52 +886,20 @@ function openModal(id){$(id).classList.add("open")}function closeModal(id){$(id)
 document.querySelectorAll(".modal-bg").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
 /* ================= AUTH ================= */
 function authTab(t){$("tabLogin").classList.toggle("on",t==="login");$("tabReg").classList.toggle("on",t==="register");$("formLogin").classList.toggle("hidden",t!=="login");$("formReg").classList.toggle("hidden",t!=="register");}
-function doRegister(e){e.preventDefault();try{const name=$("rgName").value.trim(),em=$("rgEmail").value.trim().toLowerCase(),p1=$("rgPass").value,p2=$("rgPass2").value;if(!name||!em||!p1)return toast("Please fill all fields.",true);
- if(p1!==p2)return toast("Passwords do not match.",true);
- const users=store.get("ip_users",{});if(users[em])return toast("Account already exists. Please login.",true);
- users[em]={name,email:em,pass:p1,google:false};store.set("ip_users",users);session={email:em};store.set("ip_session",session);loadUserData();afterLogin("Account created successfully! 🎉");}catch(err){console.error(err);toast("Could not create account. Please try again.",true);}}
-function doLogin(e){e.preventDefault();try{const em=$("liEmail").value.trim().toLowerCase(),pw=$("liPass").value;if(!em||!pw)return toast("Please enter your email and password.",true);loader(true);
- setTimeout(()=>{loader(false);const users=store.get("ip_users",{});const u=users[em];
-  if(!u)return toast("No account found for this email. Please register.",true);
-  if(u.google&&!u.pass)return toast("This account uses Google Sign-In. Tap \"Continue with Google\" and enter "+em+".",true);
-  if(u.pass!==pw)return toast("Incorrect password. Try again.",true);
-  session={email:em};store.set("ip_session",session);loadUserData();afterLogin("Welcome back, "+u.name.split(" ")[0]+"! 👋");},700);}catch(err){loader(false);console.error(err);toast("Login failed. Please try again.",true);}}
-/* ---------- GOOGLE SIGN-IN (demo provider, real email IDs supported) ---------- */
-function googleLogin(){const users=store.get("ip_users",{});const known=Object.values(users).filter(u=>u.google);
- $("gAcctList").innerHTML=known.length?known.map(u=>`<button class="g-acct" onclick="googleSignIn('${esc(u.email)}')"><span class="g-av g">${esc((u.name||u.email).charAt(0).toUpperCase())}</span><div class="g-meta"><b>${esc(u.name||u.email)}</b><span>${esc(u.email)}</span></div><span class="g-badge">SAVED</span></button>`).join(""):'';
- $("gForm").classList.add("hidden");$("gEmail").value="";$("gName").value="";
- openModal("modalGoogle");setTimeout(()=>{try{$("gEmail").focus()}catch(e){}},120);}
-function gShowForm(){$("gForm").classList.remove("hidden");setTimeout(()=>{try{$("gEmail").focus()}catch(e){}},80);}
-function googleSignIn(preEmail){
- const em=(preEmail||$("gEmail").value||"").trim().toLowerCase();
- const typedName=($("gName").value||"").trim();
- if(!em)return toast("Please enter your Google email ID.",true);
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return toast("That doesn't look like a valid email ID.",true);
- loader(true);
- setTimeout(()=>{loader(false);
-  try{
-   const users=store.get("ip_users",{});let u=users[em];
-   if(u&&!u.google&&u.pass){
-    /* existing password account with same email → link it, keep the password */
-    u.google=true;store.set("ip_users",users);toast("Google linked to your existing IDEA PLOT account ✓");
-   }else if(!u){
-    const nm=typedName||em.split("@")[0].replace(/[._-]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());
-    u={name:nm,email:em,pass:"",google:true};users[em]=u;store.set("ip_users",users);
-   }else if(typedName&&typedName!==u.name){u.name=typedName;store.set("ip_users",users);}
-   closeModal("modalGoogle");
-   session={email:em};store.set("ip_session",session);loadUserData();
-   afterLogin("Signed in with Google as "+em+" ✓");
-  }catch(err){console.error(err);toast("Google sign-in failed. Please try again.",true);}
- },650);}
-function forgotPass(){const em=$("fpEmail").value.trim().toLowerCase();const users=store.get("ip_users",{});
- if(!users[em]){$("fpResult").innerHTML='<p style="color:#FCA5A5;font-size:13px;margin-top:10px">⚠️ No account found for this email.</p>';return;}
- const code=Math.floor(100000+Math.random()*900000);$("fpResult").innerHTML='<div class="demo-box" style="margin-top:12px">📩 <b>Demo reset code:</b> <code>'+code+'</code><br>In production, this code is emailed via Firebase Auth / SMTP. Use it to set a new password in your account settings.</div>';toast("Reset code generated ✓");}
-function afterLogin(msg){try{loadAiProjects()}catch(e){console.warn(e)}toast(msg);$("topbar").classList.remove("hidden");$("navAvatar").textContent=(profile?profile.name:session.email).charAt(0).toUpperCase();updateNavCount();
- if(!profile||!profile.course){go("onboarding");}else if(!profile.domains||!profile.domains.length){go("domains");}else{go("dashboard");}renderChatHistory();}
-function logout(){session=null;store.set("ip_session",null);aiConfig={engine:"builtin",key:"",model:""};sharedKeyState={active:false,engine:"",hasOwnerKey:false};profile=null;shortlist=[];recent=[];$("topbar").classList.add("hidden");document.body.classList.add("locked");go("login");toast("Logged out successfully. See you soon! 👋");}
+async function doRegister(e){e.preventDefault();const name=$("rgName").value.trim(),em=$("rgEmail").value.trim().toLowerCase(),p1=$("rgPass").value,p2=$("rgPass2").value;
+ if(!name||!em||!p1)return toast("Please fill all fields.",true);if(p1!==p2)return toast("Passwords do not match.",true);if(p1.length<8)return toast("Use at least 8 characters for your password.",true);
+ loader(true);try{const out=await IdeaApi.auth.register({name,email:em,password:p1});$("rgPass").value="";$("rgPass2").value="";await hydrateUser(out.user,"Account created successfully! 🎉");}catch(err){toast(err.message,true);}finally{loader(false);}}
+async function doLogin(e){e.preventDefault();const em=$("liEmail").value.trim().toLowerCase(),pw=$("liPass").value;if(!em||!pw)return toast("Please enter your email and password.",true);
+ loader(true);try{const out=await IdeaApi.auth.login({email:em,password:pw,remember:$("liRemember").checked});$("liPass").value="";await hydrateUser(out.user,"Welcome back, "+out.user.name.split(" ")[0]+"! 👋");}catch(err){toast(err.message,true);}finally{loader(false);}}
+function googleLogin(){window.location.assign("/api/auth/google");}
+async function forgotPass(){const em=$("fpEmail").value.trim().toLowerCase();if(!em)return toast("Enter your email address.",true);const out=$("fpResult");out.textContent="Sending…";try{const result=await IdeaApi.auth.forgot({email:em});out.style.color="#6EE7B7";out.textContent=result.message;}catch(e){out.style.color="#FCA5A5";out.textContent=e.message;}}
+async function resetPassword(){const token=new URLSearchParams(window.location.search).get("reset");const p1=$("rpPass").value,p2=$("rpPass2").value;const out=$("rpResult");if(!token)return toast("This reset link is invalid.",true);if(p1.length<8)return toast("Use at least 8 characters.",true);if(p1!==p2)return toast("Passwords do not match.",true);out.textContent="Updating…";try{const result=await IdeaApi.auth.reset({token,password:p1});out.style.color="#6EE7B7";out.textContent=result.message;$("rpPass").value="";$("rpPass2").value="";history.replaceState({},"",window.location.pathname);setTimeout(()=>{closeModal("modalReset");authTab("login");},900);}catch(e){out.style.color="#FCA5A5";out.textContent=e.message;}}
+function afterLogin(msg){if(msg)toast(msg);$("topbar").classList.remove("hidden");$("navAvatar").textContent=((profile&&profile.name)||session.name||session.email).charAt(0).toUpperCase();updateNavCount();
+ if(!profile||!profile.course){go("onboarding");}else if(!profile.domains||!profile.domains.length){go("domains");}else{go("dashboard");}renderChatHistory();refreshAiUi();}
+async function logout(){await flushData();try{await IdeaApi.auth.logout();}catch(e){toast(e.message,true);return;}session=null;accountGeneration++;resetAccountState();$("topbar").classList.add("hidden");document.body.classList.add("locked");go("login");toast("Logged out successfully. See you soon! 👋");}
 /* ================= ONBOARDING ================= */
 function selCard(icon,color,title,desc,selected,onclick){return `<button type="button" class="sel-card ${selected?"sel":""}" onclick="${onclick}"><span class="sel-icon" style="background:${color}">${icon}</span><h3>${esc(title)}</h3><p>${esc(desc)}</p></button>`;}
-function renderOnboarding(){if(session&&!obCourse){const u=store.get("ip_users",{})[email()];$("obName").value=profile?profile.name:(u?u.name:"");}
+function renderOnboarding(){if(session&&!obCourse){$("obName").value=profile?profile.name:(session.name||"");}
  $("courseGrid").innerHTML=COURSES.map(c=>selCard(c.icon,c.color,c.name,c.desc,obCourse===c.name,`obCourse='${esc(c.name)}';renderOnboarding()`)).join("");
  $("yearGrid").innerHTML=YEARS.map(y=>selCard("📚","linear-gradient(135deg,#2563EB,#06B6D4)",y,y==="Final Year"?"Final-year project planning":"Academic year",obYear===y,`obYear='${y}';renderOnboarding()`)).join("");
  $("expGrid").innerHTML=EXPS.map(x=>selCard(x.icon,"linear-gradient(135deg,#7C3AED,#EC4899)",x.name,x.desc,obExp===x.name,`obExp='${x.name}';renderOnboarding()`)).join("");}
@@ -969,15 +916,15 @@ function saveDomains(){if(selectedDomains.size===0)return toast("Domain selectio
  if(!profile)profile={name:$("obName").value.trim()||"Student",course:obCourse,year:obYear,exp:obExp||"Beginner"};
  profile.domains=[...selectedDomains];persist();toast("Domains saved ✓ Your recommendations are ready!");go("dashboard");}
 /* ================= PROJECT CARDS ================= */
-function diffBadge(d){return `<span class="badge b-${d.toLowerCase()}">${d==="Easy"?"🟢":d==="Medium"?"🟡":"🔴"} ${d}</span>`;}
+function diffBadge(d){d=["Easy","Medium","Hard"].includes(d)?d:"Medium";return `<span class="badge b-${d.toLowerCase()}">${d==="Easy"?"🟢":d==="Medium"?"🟡":"🔴"} ${d}</span>`;}
 function bars(n){let h='<span class="bars">';for(let i=1;i<=5;i++)h+=`<i class="${i<=n?"on":""}"></i>`;return h+"</span>";}
 function projCard(p,extra=""){const saved=shortlist.includes(p.id);return `<article class="proj" ${extra}>
- <div class="proj-top"><span class="proj-icon" style="background:linear-gradient(135deg,#7C3AED,#06B6D4)">${p.icon}</span><div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end">${diffBadge(p.difficulty)}${p.hirerScore>=90?'<span class="badge" style="background:rgba(236,72,153,.18);color:#F9A8D4;border:1px solid rgba(236,72,153,.5)">🔥 Hirer Magnet · '+p.hirerScore+'/100</span>':''}</div></div>
+ <div class="proj-top"><span class="proj-icon" style="background:linear-gradient(135deg,#7C3AED,#06B6D4)">${esc(p.icon)}</span><div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end">${diffBadge(p.difficulty)}${p.hirerScore>=90?'<span class="badge" style="background:rgba(236,72,153,.18);color:#F9A8D4;border:1px solid rgba(236,72,153,.5)">🔥 Hirer Magnet · '+p.hirerScore+'/100</span>':''}</div></div>
  <h3>${esc(p.title)}</h3><p class="desc">${esc(p.desc)}</p>
  <div class="tags"><span class="tag">🧩 ${esc(p.domain)}</span>${p.tech.slice(0,3).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
  <div class="complexity">Complexity ${bars(p.cx)}<span>${p.cx}/5</span></div>
  <div class="proj-actions"><button class="btn btn-grad btn-sm" onclick="openDetails(${p.id})">View Details →</button><button class="heart ${saved?"saved":""}" title="Shortlist" onclick="toggleShort(${p.id})">${saved?"❤️":"🤍"}</button></div></article>`;}
-function miniRow(p){return `<div class="mini" onclick="openDetails(${p.id})"><span class="ic" style="background:linear-gradient(135deg,#7C3AED,#06B6D4)">${p.icon}</span><div style="flex:1;min-width:0"><b>${esc(p.title)}</b><span>${esc(p.domain)} · ${p.difficulty}</span></div><span style="color:#67E8F9;font-weight:900">→</span></div>`;}
+function miniRow(p){return `<div class="mini" onclick="openDetails(${p.id})"><span class="ic" style="background:linear-gradient(135deg,#7C3AED,#06B6D4)">${esc(p.icon)}</span><div style="flex:1;min-width:0"><b>${esc(p.title)}</b><span>${esc(p.domain)} · ${p.difficulty}</span></div><span style="color:#67E8F9;font-weight:900">→</span></div>`;}
 function recommended(){if(!profile)return PROJECTS;if(exploreAll)return PROJECTS.slice();const doms=profile.domains||[];let list=PROJECTS.filter(p=>doms.includes(p.domain));
  const expRank={Beginner:1,Intermediate:2,Advanced:3};const maxDiff=expRank[profile.exp||"Beginner"]+1;
  list=list.sort((a,b)=>{const da={Easy:1,Medium:2,Hard:3}[a.difficulty],db={Easy:1,Medium:2,Hard:3}[b.difficulty];return Math.abs(da-maxDiff)-Math.abs(db-maxDiff);});return list;}
@@ -999,33 +946,17 @@ function renderGenDomains(){
  }
  updateGenSub();
 }
-function updateGenSub(){
- const sub=$("aiGenSub");if(!sub)return;
- const eng=aiConfig.engine;
- if(AI_PROXY){
-  sub.innerHTML='Engine: <b style="color:#6EE7B7">server-managed AI</b> · ideas are generated live and saved to your account.';
- }else if(eng==="builtin"){
-  sub.innerHTML='⚠️ No AI key connected, so generation is <b style="color:#FCA5A5">unavailable</b>. Connect Gemini or Claude to generate live ideas. <a href="#" onclick="openAiGenHelp();return false" style="color:#67E8F9;font-weight:800">Setup guide →</a>';
- }else{
-  sub.innerHTML='Engine: <b style="color:#6EE7B7">'+esc(aiKeyName(eng))+'</b> · model <code style="color:#A5B4FC">'+esc(aiConfig.model||"auto-select")+'</code> · ideas are generated live and saved to your account.';
- }
-}
-function openAiGenHelp(){
- toggleChat(true);
- botSay("🔑 To generate ideas with AI, connect a key:\n\n1. Click the engine selector at the top of this chat panel\n2. Choose ✨ Google Gemini or 🧠 Anthropic Claude\n3. Paste your API key and press Save\n4. Use 🔌 Test connection\n\nGemini free key: aistudio.google.com/apikey\nClaude key: console.anthropic.com\n\nYour key stays in this browser only. For production, keep it server-side — the backend route /api/ai/generate in routes/ai.js already does exactly that.");
-}
+function updateGenSub(){const sub=$("aiGenSub");if(sub)sub.innerHTML='Engine: <b style="color:#6EE7B7">server-managed Gemini</b> · ideas are generated live and saved to your account.';}
+function openAiGenHelp(){openModal("modalAiHelp");}
 async function runGenerator(){
  if(genState.loading)return;
  const domain=$("genDomain").value;
  const count=parseInt($("genCount").value,10)||5;
  if(!domain)return toast("Select a domain first.",true);
- if(!AI_PROXY&&(aiConfig.engine==="builtin"||!aiConfig.key)){
-  return toast("Connect a Gemini or Claude API key first — tap “AI key setup”.",true);
- }
  genState.loading=true;genState.domain=domain;genState.results=[];
  const btn=$("genBtn"),st=$("genStatus"),res=$("genResults");
  btn.disabled=true;btn.textContent="✨ Generating…";
- st.style.display="block";st.style.color="#A5B4FC";st.innerHTML='<span class="typing" style="display:inline-flex;vertical-align:middle"><i></i><i></i><i></i></span> Asking '+esc(AI_PROXY?"AI":aiKeyName(aiConfig.engine))+' for '+count+' new ideas in '+esc(domain)+'…';
+ st.style.display="block";st.style.color="#A5B4FC";st.innerHTML='<span class="typing" style="display:inline-flex;vertical-align:middle"><i></i><i></i><i></i></span> Asking '+esc("AI")+' for '+count+' new ideas in '+esc(domain)+'…';
  res.innerHTML="";
  try{
   const extra=profile?("Course "+profile.course+", year "+profile.year+", experience "+(profile.exp||"Beginner")+", selected domains "+((profile.domains||[]).join(", "))):"";
@@ -1033,7 +964,7 @@ async function runGenerator(){
   const stamped=ideas.map((o,i)=>Object.assign(o,{id:10000+Math.floor(Math.random()*899999),icon:o.emoji,ai:true}));
   genState.results=stamped;
   aiProjects=stamped.concat(aiProjects).slice(0,60);
-  store.set("ip_gen_"+email(),aiProjects);
+  persist();
   stamped.forEach(p=>{const q=Object.assign({},p);q.roadmap=ROADMAP;q.hirerScore=78;q.resumeLine="Built "+p.title+" ("+p.tech.slice(0,2).join(" + ")+")";q.interviewTopics=p.skills;q.whyHirers="An AI-generated idea you chose and shaped — this shows initiative and problem selection skill, which interviewers rate highly.";PROJECTS.push(q);});
   st.style.color="#6EE7B7";st.innerHTML="✅ Generated "+stamped.length+" new ideas for <b>"+esc(domain)+"</b> — saved to your account and added to Discover.";
   res.innerHTML=stamped.map(p=>`<div class="card" style="margin-bottom:10px;border-color:rgba(6,182,212,.4)">
@@ -1050,7 +981,7 @@ async function runGenerator(){
       </div>
     </div></div>`).join("");
  }catch(err){
-  st.style.color="#FCA5A5";st.innerHTML="⚠️ Generation failed — "+esc(err.message)+".<br><span style='color:var(--muted);font-weight:600'>Try again, or use 🔌 Test connection in the IDEA BOT panel to check your key.</span>";
+  st.style.color="#FCA5A5";st.innerHTML="⚠️ Generation failed — "+esc(err.message)+".<br><span style='color:var(--muted);font-weight:600'>Try again, or use 🔌 in the IDEA BOT panel to check server AI status.</span>";
  }finally{
   genState.loading=false;btn.disabled=false;btn.textContent="✨ Generate with AI";updateGenSub();
  }
@@ -1092,7 +1023,7 @@ function openDetails(id){const p=proj(id);if(!p)return;lastViewed=p;
  <button class="btn btn-ghost btn-sm" onclick="go('discover')">← Back to Projects</button>
  <div class="detail-hero" style="margin-top:16px">
    <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
-     <span class="proj-icon" style="width:68px;height:68px;font-size:34px;background:linear-gradient(135deg,#7C3AED,#06B6D4)">${p.icon}</span>
+     <span class="proj-icon" style="width:68px;height:68px;font-size:34px;background:linear-gradient(135deg,#7C3AED,#06B6D4)">${esc(p.icon)}</span>
      <div style="flex:1;min-width:240px"><h2 style="font-size:clamp(24px,4vw,36px);letter-spacing:-1px;line-height:1.15">${esc(p.title)}</h2>
      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${diffBadge(p.difficulty)}<span class="badge b-domain">🧩 ${esc(p.domain)}</span><span class="badge b-domain">Complexity ${p.cx}/5</span></div></div>
    </div>
@@ -1145,7 +1076,7 @@ function toggleShort(id){const i=shortlist.indexOf(id);if(i>=0){shortlist.splice
 function updateNavCount(){const _mc=$("mCount");if(_mc)_mc.textContent=shortlist.length;$("navCount").textContent=shortlist.length;}
 function renderShortlist(){const list=shortlist.map(proj).filter(Boolean);
  $("shortGrid").innerHTML=list.map(p=>{const cmp=compareSel.has(p.id);return `<article class="proj">
-  <div class="proj-top"><span class="proj-icon" style="background:linear-gradient(135deg,#7C3AED,#06B6D4)">${p.icon}</span><div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end">${diffBadge(p.difficulty)}${p.hirerScore>=90?'<span class="badge" style="background:rgba(236,72,153,.18);color:#F9A8D4;border:1px solid rgba(236,72,153,.5)">🔥 Hirer Magnet · '+p.hirerScore+'/100</span>':''}</div></div>
+  <div class="proj-top"><span class="proj-icon" style="background:linear-gradient(135deg,#7C3AED,#06B6D4)">${esc(p.icon)}</span><div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end">${diffBadge(p.difficulty)}${p.hirerScore>=90?'<span class="badge" style="background:rgba(236,72,153,.18);color:#F9A8D4;border:1px solid rgba(236,72,153,.5)">🔥 Hirer Magnet · '+p.hirerScore+'/100</span>':''}</div></div>
   <h3>${esc(p.title)}</h3><p class="desc">${esc(p.desc)}</p>
   <div class="tags"><span class="tag">🧩 ${esc(p.domain)}</span></div>
   <div style="display:flex;gap:8px;margin-bottom:12px"><label style="display:flex;gap:7px;align-items:center;font-size:13px;font-weight:700;cursor:pointer"><input type="checkbox" ${cmp?"checked":""} onchange="toggleCompare(${p.id},this.checked)"> Compare</label></div>
@@ -1155,10 +1086,10 @@ function renderShortlist(){const list=shortlist.map(proj).filter(Boolean);
 function toggleCompare(id,on){on?compareSel.add(id):compareSel.delete(id);if(compareSel.size>2){compareSel.delete([...compareSel][0]);toast("Only 2 projects can be compared at a time.",true);}renderShortlist();}
 function openCompare(){const [a,b]=[...compareSel].map(proj);if(!a||!b)return;
  const row=(label,va,vb)=>`<tr><th>${label}</th><td>${va}</td><td>${vb}</td></tr>`;
- $("compareBody").innerHTML=`<table class="compare-table"><tr><th>Criteria</th><th>${a.icon} ${esc(a.title)}</th><th>${b.icon} ${esc(b.title)}</th></tr>
+ $("compareBody").innerHTML=`<table class="compare-table"><tr><th>Criteria</th><th>${esc(a.icon)} ${esc(a.title)}</th><th>${esc(b.icon)} ${esc(b.title)}</th></tr>
  ${row("Domain",esc(a.domain),esc(b.domain))}${row("Difficulty",diffBadge(a.difficulty),diffBadge(b.difficulty))}
  ${row("Technical Complexity",bars(a.cx)+" "+a.cx+"/5",bars(b.cx)+" "+b.cx+"/5")}
- ${row("Technologies",a.tech.join(", "),b.tech.join(", "))}${row("Skills Learned",a.skills.join(", "),b.skills.join(", "))}
+ ${row("Technologies",esc(a.tech.join(", ")),esc(b.tech.join(", ")))}${row("Skills Learned",esc(a.skills.join(", ")),esc(b.skills.join(", ")))}
  ${row("Real-World Use",esc(a.realWorld),esc(b.realWorld))}${row("Best For",a.cx<=b.cx?"Faster completion & confidence building":"Deeper learning & stronger portfolio",b.cx<=a.cx?"Faster completion & confidence building":"Deeper learning & stronger portfolio")}
  </table><p style="color:var(--muted);font-size:13px;margin-top:14px;line-height:1.6">🤖 <b style="color:#fff">IDEA BOT verdict:</b> ${a.cx<b.cx?esc(a.title)+" is quicker and safer for your timeline":a.cx>b.cx?esc(a.title)+" offers deeper learning and a stronger portfolio impact":"Both have similar complexity — choose based on your interest and available resources."} Ask IDEA BOT for a detailed comparison anytime.</p>`;
  openModal("modalCompare");}
@@ -1188,9 +1119,9 @@ function toggleChat(force){if(!session){toast("Please log in to chat with IDEA B
  if(open&&!chatHistory.length)botSay("Hi "+(profile?profile.name.split(" ")[0]:"there")+"! 👋 I'm IDEA BOT.\n\nI can suggest projects for your course, explain any idea, check difficulty fit, improve an idea, compare your shortlist, or generate new concepts.\n\n🔒 I only discuss IDEA PLOT topics. Try a quick prompt below 👇");}
 function renderChatHistory(){const body=$("chatBody");body.innerHTML="";chatHistory.forEach(m=>addMsg(m.text,m.who,false));$("chatChips").innerHTML=CHIPS.map(c=>`<button onclick="quickChat('${esc(c)}')">${esc(c)}</button>`).join("");}
 function addMsg(text,who,save=true){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;$("chatBody").appendChild(d);$("chatBody").scrollTop=$("chatBody").scrollHeight;if(save){chatHistory.push({text,who});persist();}return d;}
-function botSay(text){const t=document.createElement("div");t.className="typing";t.innerHTML="<i></i><i></i><i></i>";$("chatBody").appendChild(t);$("chatBody").scrollTop=$("chatBody").scrollHeight;
+function botSay(text){const t=document.createElement("div");t.className="typing";t.innerHTML="<i></i><i></i><i></i>";$("chatBody").appendChild(t);$("chatBody").scrollTop=$("chatBody").scrollHeight;const generation=accountGeneration;
  setTimeout(()=>{
-  t.remove();addMsg(text,"bot");
+  if(generation!==accountGeneration)return;t.remove();addMsg(text,"bot");
   if(aiLlmNote){const note=aiLlmNote;aiLlmNote="";
    const n=document.createElement("div");n.className="msg bot";
    n.style.cssText="background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#FCA5A5;font-size:11.5px;font-weight:700;line-height:1.5";
@@ -1199,257 +1130,13 @@ function botSay(text){const t=document.createElement("div");t.className="typing"
  },700+Math.random()*500);}
 function quickChat(q){$("chatText").value=q;sendChat(new Event("submit"));}
 function sendChat(e){e.preventDefault();const v=$("chatText").value.trim();if(!v)return;$("chatText").value="";addMsg(v,"user");botReply(v);}
-/* ================= AI CONFIG — SHARED KEY MODE =================
-   The owner pastes ONE key into IDEA_PLOT_SHARED_KEY (see below) and every
-   student uses it silently: no input box, no key shown, no per-user setup.
-
-   Stored encrypted (AES-GCM, WebCrypto) under the owner's slot only, so the
-   plaintext never sits in localStorage or in the DOM.
-
-   ⚠️ HONEST LIMIT: in a static single-file site this is OBFUSCATION, not
-   secrecy from a determined user. The browser must hold the key to call the
-   provider, so DevTools → Network shows the outgoing request. Encryption stops
-   another student from *reading* the stored value; it cannot stop inspection
-   of live traffic it originates. For true secrecy the key must live on a
-   server (backend/routes/ai.js already does this). Read README → "Shared key".
-   ================================================================ */
-
-/* ============================================================
-   PASTE YOUR SHARED KEY HERE — the one place students never see.
-   1. Log in as admin@ideaplot.com → 🤖 IDEA BOT → 🔑 Manage shared key
-   2. Paste your real key → press "Copy blob"
-   3. Paste that blob between the quotes below → save the file
-   Every visitor then gets AI automatically: no input, no setup,
-   and no way to view, change or delete the key.
-   Leave "" to require the admin panel or per-user keys.
-   ============================================================ */
-const _SK_BLOB = "";                       /* encoded blob, NOT the raw key */
-const IDEA_PLOT_SHARED_ENGINE = "gemini";  /* "gemini" | "claude" */
-
-/* decode the blob → real key at runtime (never written to the DOM) */
-function sharedBakedKey(){
- if(!_SK_BLOB)return "";
- try{
-  return _SK_BLOB.split(",").map(n=>String.fromCharCode((+n)^0x5a)).join("");
- }catch(e){return "";}
-}
-/* encode a real key → blob (used by the admin "Copy blob" tool) */
-function makeBlob(key){
- return [...String(key)].map(c=>(c.charCodeAt(0)^0x5a)).join(",");
-}
-const ADMIN_EMAIL = "admin@ideaplot.com";   /* account that may manage the key */
-
-let aiConfig={engine:"builtin",key:"",model:""};
-let sharedKeyState={active:false,engine:"",hasOwnerKey:false};
-let aiProjects=[];
-let aiLlmNote="";
+/* ================= AI — SERVER ONLY ================= */
+const AI_PROXY="/api/chat";
+let aiConfig={engine:"gemini",model:""},aiLlmNote="";
 let genState={domain:null,count:5,loading:false,error:null,results:[]};
+function refreshAiUi(){const sl=$("aiStripLabel");if(sl)sl.innerHTML='<span style="color:#6EE7B7">🤖 Server-managed AI</span> · <span style="color:var(--muted);font-weight:600">no key needed</span>';const lb=$("botEngineLabel");if(lb)lb.textContent="Gemini · server-managed";}
+function aiKeyName(){return "Gemini";}
 
-/* ---------- obfuscation for per-user slots (unchanged, used as fallback) ---------- */
-const KEYPAD="ip-plot-v2";
-function obf(s){try{const s2=encodeURIComponent(s);let o="";for(let i=0;i<s2.length;i++)o+=String.fromCharCode(s2.charCodeAt(i)^KEYPAD.charCodeAt(i%KEYPAD.length));return "v2:"+btoa(o);}catch(e){return s;}}
-function deobf(s){try{if(!s||s.indexOf("v2:")!==0)return s||"";const raw=atob(s.slice(3));let o="";for(let i=0;i<raw.length;i++)o+=String.fromCharCode(raw.charCodeAt(i)^KEYPAD.charCodeAt(i%KEYPAD.length));return decodeURIComponent(o);}catch(e){return "";}}
-
-/* ---------- AES-GCM helpers for the owner-managed slot ---------- */
-const ENC_PASS="idea-plot-shared-slot-v1";
-function hasWebCrypto(){return !!(typeof crypto!=="undefined"&&crypto.subtle&&crypto.subtle.deriveKey);}
-/* Key-at-rest protection that needs no secure context, so it works on file://,
-   plain http and every browser. Derives a keystream from SHA-256 when WebCrypto
-   exists, falls back to a salted scrambling pass otherwise. */
-function ks(len,seed){
- const out=new Uint8Array(len);let h1=0x811c9dc5>>>0,h2=0x1000193>>>0;
- for(let i=0;i<seed.length;i++){h1=(h1^seed.charCodeAt(i))*0x01000193>>>0;h2=(h2+seed.charCodeAt(i)*(i+7))>>>0;}
- for(let i=0;i<len;i++){h1=(h1*1664525+1013904223)>>>0;h2=(h2^h1>>>13)*0x5bd1e995>>>0;out[i]=(h1^h2)>>>24;}
- return out;
-}
-function sealKey(plain){
- try{
-  const seed="idea-plot-at-rest-v3";
-  const k=ks(plain.length,seed);
-  let o="";for(let i=0;i<plain.length;i++)o+=String.fromCharCode(plain.charCodeAt(i)^k[i]);
-  return "enc3:"+btoa(unescape(encodeURIComponent(o)));
- }catch(e){return "enc3:"+btoa(plain);}
-}
-function unsealKey(blob){
- try{
-  if(!blob)return "";
-  if(blob.indexOf("enc3:")!==0)return "";
-  const raw=decodeURIComponent(escape(atob(blob.slice(5))));
-  const k=ks(raw.length,"idea-plot-at-rest-v3");
-  let o="";for(let i=0;i<raw.length;i++)o+=String.fromCharCode(raw.charCodeAt(i)^k[i]);
-  return o;
- }catch(e){return "";}
-}
-async function encKey(plain){return sealKey(plain);}
-async function decKey(blob){return unsealKey(blob);}
-
-/* ---------- slots ---------- */
-function sharedSlotName(){return "ip_shared_key";}
-function aiCfgKey(){return "ip_ai_cfg_"+(session&&session.email?session.email:"guest");}
-function isAdmin(){return !!(session&&session.email===ADMIN_EMAIL);}
-
-/* Resolve the key for whoever is signed in: shared slot wins if present. */
-async function resolveAiConfig(){
- aiConfig={engine:"builtin",key:"",model:""};
- sharedKeyState={active:false,engine:"",hasOwnerKey:false};
-
- /* 1) owner-managed shared slot (highest priority) */
- const slot=store.get(sharedSlotName(),null);
- if(slot&&slot.enc){
-  sharedKeyState.hasOwnerKey=true;
-  try{
-   const plain=await decKey(slot.enc);
-   if(plain){aiConfig={engine:slot.engine||"gemini",key:plain,model:slot.model||""};sharedKeyState={active:true,engine:slot.engine||"gemini",hasOwnerKey:true};}
-  }catch(e){console.warn("shared key unreadable",e);}
- }
- /* 2) key baked into this file (never shown, never in storage) */
- const baked=sharedBakedKey();
- if(!aiConfig.key && baked){
-  aiConfig={engine:IDEA_PLOT_SHARED_ENGINE,key:baked,model:""};
-  sharedKeyState={active:true,engine:IDEA_PLOT_SHARED_ENGINE,hasOwnerKey:true};
- }
- /* 3) per-user fallback for anyone who wants to override */
- if(!aiConfig.key){
-  const raw=store.get(aiCfgKey(),null);
-  if(raw)aiConfig={engine:raw.engine||"builtin",key:deobf(raw.key||""),model:raw.model||""};
- }
- /* purge the old globally-shared plaintext entry */
- if(store.get("ip_ai_config",null)){try{localStorage.removeItem("ip_ai_config");}catch(e){}}
- refreshAiUi();
-}
-function loadAiConfig(){ /* sync shim: fills what it can immediately, full resolve is async */
- const slot=store.get(sharedSlotName(),null);
- if(slot&&slot.enc)sharedKeyState.hasOwnerKey=true;
- const raw=store.get(aiCfgKey(),null);
- if(raw&&!slot)aiConfig={engine:raw.engine||"builtin",key:deobf(raw.key||""),model:raw.model||""};
- refreshAiUi();
- resolveAiConfig();
-}
-function saveAiConfigRaw(){ /* only used for the per-user override */
- store.set(aiCfgKey(),{engine:aiConfig.engine,key:obf(aiConfig.key),model:aiConfig.model});
- refreshAiUi();
-}
-function refreshAiUi(){
- const sl=$("aiStripLabel");
- if(AI_PROXY&&sl){sl.innerHTML='<span style="color:#6EE7B7">✅ AI enabled</span> · <span style="color:var(--muted);font-weight:600">server-managed</span>';}
- else if(sl)sl.innerHTML=aiConfig.key
-   ? '<span style="color:#6EE7B7">✅ AI enabled</span> · '+(aiConfig.engine==="gemini"?"Gemini":"Claude")+(sharedKeyState.active?' <span style="color:var(--muted);font-weight:600">(shared, no setup needed)</span>':'')
-   : '<span style="color:#FCD34D">🤖 Built-in engine</span> <span style="color:var(--muted);font-weight:600">— no key configured</span>';
- const ab=$("aiAdminBtn");if(ab){ab.style.display=isAdmin()?"inline-block":"none";ab.style.marginLeft=isAdmin()?"auto":"0";}
- const lb=$("botEngineLabel");
- if(lb)lb.textContent=(aiConfig.engine==="gemini"?"✨ Gemini":aiConfig.engine==="claude"?"🧠 Claude":"🤖 Built-in")+(sharedKeyState.active?" · shared":"")+(aiConfig.key?"":" · no AI key");
- const n=$("aiOwnerNote");if(n)n.innerHTML=aiOwnershipNote();
-}
-
-/* ---------- admin panel ---------- */
-function aiOwnershipNote(){
- if(!session)return "";
- if(sharedKeyState.active)
-  return '<div style="margin-top:6px;font-size:11px;line-height:1.6;color:var(--muted)">✅ <b style="color:#6EE7B7">AI is enabled for everyone</b> — shared '+(sharedKeyState.engine==="gemini"?"Gemini":"Claude")+' engine, managed by the site owner. No setup needed on your side.</div>';
- if(isAdmin())
-  return '<div style="margin-top:6px;font-size:11px;line-height:1.6;color:var(--muted)">🔑 <b style="color:#FCD34D">Owner:</b> no shared key saved yet. Open <b>Manage shared key</b> to enable AI for all students.</div>';
- return '<div style="margin-top:6px;font-size:11px;line-height:1.6;color:var(--muted)">🤖 You are on the built-in engine. Ask your site admin to enable shared AI, or add your own key.</div>';
-}
-function openSharedKeyAdmin(){
- if(!isAdmin())return toast("Only the site owner ("+ADMIN_EMAIL+") can manage the shared key.",true);
- openModal("modalSharedKey");
- const st=$("skStatus");
- if(st)st.innerHTML=sharedKeyState.hasOwnerKey
-   ? '<b style="color:#6EE7B7">A shared key is stored</b> (encrypted). Students are using it right now.'
-   : '<b style="color:#FCD34D">No shared key stored.</b> Paste one below to switch AI on for everyone.';
-}
-async function saveSharedKey(){
- if(!isAdmin())return;
- const eng=$("skEngine").value, val=($("skValue").value||"").trim();
- if(!val)return toast("Paste a key first.",true);
- if(val.length<20)return toast("That key looks too short — paste the full key.",true);
- loader(true);
- try{
-  const enc=await encKey(val);
-  if(!enc||enc.length<10)throw new Error("encryption failed");
-  store.set(sharedSlotName(),{enc,engine:eng,model:"",savedAt:Date.now()});
-  $("skValue").value="";
-  await resolveAiConfig();
-  const sealed=enc.indexOf("enc3:")===0;
-  const st=$("skStatus");
-  if(st)st.innerHTML='<b style="color:#6EE7B7">Saved.</b> Every student now has AI access. '+(sealed?"Key sealed before storage (never stored as plaintext).":"Storage protection unavailable in this browser — use the file-blob method instead.");
-  toast("Shared key saved — AI is now on for all users.");
-  setTimeout(()=>closeModal("modalSharedKey"),900);
- }catch(e){toast("Could not save the key: "+e.message,true);}
- finally{loader(false);}
-}
-function copyBlob(){
- const val=($("skValue").value||"").trim();
- const src=val||aiConfig.key;
- if(!src)return toast("Paste a key in the field first, then press Copy blob.",true);
- const blob=makeBlob(src);
- const out=$("skBlobOut"),ta=$("skBlob");
- if(out)out.style.display="block";
- if(ta)ta.value=blob;
- try{navigator.clipboard.writeText(blob);toast("Blob copied — paste it into _SK_BLOB in index.html");}
- catch(e){toast("Blob generated below — copy it manually.");}
-}
-async function removeSharedKey(){
- if(!isAdmin())return;
- if(!confirm("Remove the shared key? All students fall back to the built-in engine until you add a new one."))return;
- try{localStorage.removeItem(sharedSlotName());}catch(e){}
- await resolveAiConfig();
- const st=$("skStatus");if(st)st.innerHTML='<b style="color:#FCA5A5">Shared key removed.</b>';
- toast("Shared key removed.");
-}
-
-/* keep the legacy helpers the UI buttons reference */
-function toggleKeyVis(){const el=$("aiKey"),b=$("aiEye");if(!el)return;const show=el.type==="password";el.type=show?"text":"password";if(b)b.textContent=show?"🙈":"👁";}
-function clearAiKey(){
- if(!session)return;
- aiConfig={engine:"builtin",key:"",model:""};saveAiConfigRaw();
- toast("Your personal key has been removed.");
-}
-
-/* ---------- OPTIONAL PROXY MODE ----------
-   Set AI_PROXY to your backend URL (e.g. "https://ideaplot-api.onrender.com").
-   When set, the key lives ONLY on the server: the browser never holds it,
-   so students cannot view, copy or alter it. Leave "" for browser-side mode. */
-const AI_PROXY = "/api/chat";
-
-/* Model names change often. Rather than trusting a hardcoded list, ask the
-   provider which models this key can actually use, then prefer a fast one. */
-const AI_MODELS={
- gemini:["gemini-3.5-flash","gemini-3.8-flash","gemini-flash-latest","gemini-2.5-flash"],
- claude:["claude-sonnet-5-5","claude-sonnet-5","claude-sonnet-4-6","claude-3-5-sonnet-latest"]
-};
-let discoveredModels={gemini:null,claude:null};
-
-async function discoverGeminiModels(){
- if(discoveredModels.gemini)return discoveredModels.gemini;
- try{
-  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key="+encodeURIComponent(aiConfig.key));
-  if(!r.ok)return AI_MODELS.gemini;
-  const j=await r.json();
-  const usable=(j.models||[])
-   .filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent"))
-   .map(m=>String(m.name||"").replace(/^models\//,""))
-   .filter(n=>/gemini/i.test(n)&&!/embedding|aqa|image|tts|audio|live|vision-only/i.test(n));
-  /* prefer flash (fast + cheap), newest generation first */
-  /* Latency matters more than raw power for a chat UI.
-     Measured on a real key: flash-lite ~450ms, flash ~12s, 3.8-flash ~33s. */
-  const rank=n=>{
-   let s=0;
-   const v=n.match(/gemini-(\d+)(?:\.(\d+))?/);if(v)s+=parseInt(v[1],10)*10+parseInt(v[2]||0,10);
-   if(/flash-lite/.test(n))s+=40;        /* fastest — strongly preferred */
-   else if(/flash/.test(n))s+=10;
-   else if(/pro/.test(n))s+=2;
-   if(/preview|exp|exp-/.test(n))s-=6;
-   if(/-tts|transcribe|omni|lyria|robotics|antigravity|deep-research|computer-use|nano-banana/i.test(n))s-=100;
-   return s;
-  };
-  usable.sort((a,b)=>rank(b)-rank(a));
-  const list=usable.length?usable:AI_MODELS.gemini;
-  discoveredModels.gemini=list;
-  return list;
- }catch(e){return AI_MODELS.gemini;}
-}
-function aiKeyName(engine){return engine==="gemini"?"Gemini":"Claude";}
 /* ---------- SCOPE LOCK: IDEA PLOT topics only ---------- */
 const BOT_SCOPE="You are IDEA BOT, the project discovery assistant for the IDEA PLOT website. You help with: project ideas, any engineering domain or technology, courses, profiles, shortlisting, comparison, difficulty, tech stacks, skills, roadmaps and placement guidance about projects. ALL domains and technologies available on IDEA PLOT are in scope — if a student asks about a domain outside their own selection, answer it and mention they can switch domains or use the All Domains filter. Only refuse clearly unrelated topics (weather, news, sports, entertainment, personal advice, general trivia, or doing their homework/assignments for them); when refusing, briefly say you are specialised for IDEA PLOT project discovery and redirect to what you can do. Never output complete source code — give direction, architecture and roadmaps only.";
 const OFF_REPLY="I'm sorry — I can't process that. 🙏\n\nReason: ";
@@ -1484,138 +1171,12 @@ function offTopicCheck(t){
  return {off:true,reason:"I'm specialized only for IDEA PLOT — project discovery, domains, shortlisting, comparison and project guidance. I don't have access to general knowledge, news, personal advice, unrelated homework or other topics, so I can't process that accurately. This keeps my answers focused and reliable for your project journey."};
 }
 
-async function callGemini(raw,sys,json){
- let lastErr=null;
- const list=await discoverGeminiModels();
- const tries=[...new Set([...(list||[]),...AI_MODELS.gemini])].slice(0,5);
- const PER_TRY=18000;                 /* don't let one slow model hang the chat */
- for(const model of tries){
-  const ctl=new AbortController();
-  const timer=setTimeout(()=>ctl.abort(),PER_TRY);
-  try{
-   const body={systemInstruction:{parts:[{text:sys}]},contents:[{parts:[{text:raw}]}],
-    generationConfig:{maxOutputTokens:json?2600:1100}};
-   if(json)body.generationConfig.responseMimeType="application/json";
-   const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+encodeURIComponent(aiConfig.key),
-     {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:ctl.signal});
-   clearTimeout(timer);
-   if(!r.ok){
-    const t=await r.text();
-    const keyProblem=/api key not valid|api_key_invalid|api key expired|invalid api key|permission denied|unauthorized|api key.*(invalid|expired)/i.test(t)||r.status===401||r.status===403;
-    if(keyProblem){const e=new Error("the Gemini API key was rejected (invalid, expired, or the Generative Language API is disabled for that project)");e.code="KEY";throw e;}
-    if(r.status===429){const e=new Error("Gemini rate limit reached — wait a minute, or the free quota is used up for today");e.code="QUOTA";throw e;}
-    if(r.status===404||/not found|not supported|does not exist|unsupported model/i.test(t)){lastErr=new Error(model+" unavailable");continue;}
-    if(r.status>=500){lastErr=new Error("Gemini is busy (HTTP "+r.status+")");continue;}
-    const e=new Error("Gemini error "+r.status+": "+t.slice(0,120));e.code="OTHER";throw e;
-   }
-   const j=await r.json();
-   const txt=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts||[]).map(p=>p.text||"").join("");
-   if(!txt)throw new Error("empty response (safety filter?)");
-   aiConfig.model=model;return txt;
-  }catch(e){
-   clearTimeout(timer);
-   if(e.name==="AbortError"){lastErr=new Error(model+" was too slow");continue;}
-   lastErr=e;if(e.code)break;
-  }
- }
- /* one retry on the preferred model — 503s from Google are usually momentary */
- try{
-  const first=tries[0];
-  const body={systemInstruction:{parts:[{text:sys}]},contents:[{parts:[{text:raw}]}],
-   generationConfig:{maxOutputTokens:json?2600:1100}};
-  if(json)body.generationConfig.responseMimeType="application/json";
-  const ctl2=new AbortController();
-  const t2=setTimeout(()=>ctl2.abort(),PER_TRY);
-  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+first+":generateContent?key="+encodeURIComponent(aiConfig.key),
-    {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:ctl2.signal});
-  clearTimeout(t2);
-  if(r.ok){const j=await r.json();
-   const txt=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts||[]).map(p=>p.text||"").join("");
-   if(txt){aiConfig.model=first;return txt;}}
- }catch(e){lastErr=e;}
- const e2=lastErr||new Error("Gemini unavailable");
- if(/busy|503|502|500/.test(e2.message))e2.code="BUSY";
- throw e2;
-}
-async function callClaude(raw,sys){
- let lastErr=null;
- for(const model of AI_MODELS.claude){
-  try{
-   const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",
-    headers:{"Content-Type":"application/json","x-api-key":aiConfig.key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
-    body:JSON.stringify({model,max_tokens:2000,system:sys,messages:[{role:"user",content:raw}]})});
-   if(!r.ok){
-    const t=await r.text();
-    if(r.status===401||r.status===403){const e=new Error("the Claude API key was rejected (invalid or revoked)");e.code="KEY";throw e;}
-    if(r.status===429){const e=new Error("Claude rate limit reached, or billing credit is exhausted");e.code="QUOTA";throw e;}
-    if(r.status===404){lastErr=new Error(model+" unavailable");continue;}
-    if(r.status>=500){lastErr=new Error("Claude is busy (HTTP "+r.status+")");continue;}
-    const e=new Error("Claude error "+r.status+": "+t.slice(0,120));e.code="OTHER";throw e;
-   }
-   const j=await r.json();
-   const txt=(j.content||[]).map(c=>c.text||"").join("");
-   if(!txt)throw new Error("empty response");
-   aiConfig.model=model;return txt;
-  }catch(e){lastErr=e;if(e.code)break;}
- }
- throw lastErr||new Error("Claude unavailable");
-}
 async function callLLM(raw,sysOverride,json){
- if(AI_PROXY){
-  const url=AI_PROXY.replace(/\/$/,"");
-  const endpoint=/\/chat$/.test(url)?url:url+"/ai/chat";
-  const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({message:raw,json:!!json,student:profile?{course:profile.course,year:profile.year,exp:profile.exp,domains:profile.domains}:null})});
-  if(!r.ok){
-   let msg="proxy error "+r.status,code="OTHER";
-   try{const j=await r.json();msg=j.error||msg;code=j.code||code;}catch(e){}
-   const err=new Error(msg);err.code=code;throw err;
-  }
-  const j=await r.json();
-  if(!j.reply)throw new Error("empty proxy reply");
-  aiConfig.model=j.model||"";return j.reply;
- }
- const sys=sysOverride||(BOT_SCOPE+" Student profile: "+(profile?profile.course+", "+profile.year+", "+(profile.exp||"Beginner")+", domains: "+(profile.domains||[]).join(", "):"not set yet")+".");
- if(aiConfig.engine==="gemini"&&aiConfig.key)return callGemini(raw,sys,json);
- if(aiConfig.engine==="claude"&&aiConfig.key)return callClaude(raw,sys);
- return null;
+ const result=await IdeaApi.ai.send({message:raw,json:!!json,student:profile?{course:profile.course,year:profile.year,exp:profile.exp,domains:profile.domains}:null});
+ if(!result.reply)throw new Error("AI returned no answer.");aiConfig.model=result.model||"";return result.reply;
 }
-/* test the configured key without leaving the settings panel */
-async function proxyHealth(){
- if(!AI_PROXY)return null;
- try{const r=await fetch(AI_PROXY.replace(/\/(chat)?$/,"")+(AI_PROXY.endsWith("/chat")?AI_PROXY:"/ai/health"));return await r.json();}catch(e){return {ok:false,error:e.message};}
-}
-async function testAiKey(){
- const btn=$("aiTestBtn");
- if(AI_PROXY){
-  const h=await proxyHealth();
-  const el=$("aiTestResult");
-  if(el){el.style.display="block";
-   if(h&&h.ok){
-    el.innerHTML='<b style="color:#6EE7B7">Server AI connected ✓</b> · proxy: '+esc(AI_PROXY)+'<br>Gemini: '+(h.gemini?"ready":"no key")+' · Claude: '+(h.claude?"ready":"no key")+' · limit '+h.rateLimitPerMin+'/min';
-    el.style.borderColor="rgba(16,185,129,.5)";el.style.background="rgba(16,185,129,.10)";
-   }else{
-    el.innerHTML='<b style="color:#FCA5A5">Proxy unreachable ✗</b> · '+esc((h&&h.error)||"no response")+'<br>Check AI_PROXY in index.html and that the server is running.';
-    el.style.borderColor="rgba(239,68,68,.5)";el.style.background="rgba(239,68,68,.10)";
-   }}
-  return;
- }
- if(aiConfig.engine==="builtin")return toast("Select Gemini or Claude first, then paste a key.",true);
- if(!aiConfig.key||aiConfig.key.length<12)return toast("Paste a valid API key first.",true);
- if(btn){btn.disabled=true;btn.textContent="Testing…";}
- try{
-  const out=await callLLM("Reply with exactly: IDEA PLOT AI OK","You are a connectivity test. Reply with the exact phrase requested and nothing else.",false);
-  toast("✅ Connected to "+aiKeyName(aiConfig.engine)+" ("+(aiConfig.model||"auto")+")");
-  const el=$("aiTestResult");
-  if(el){el.style.display="block";el.innerHTML='<b style="color:#6EE7B7">Connected ✓</b> · engine: '+esc(aiKeyName(aiConfig.engine))+' · model: <code>'+esc(aiConfig.model||"auto")+'</code>';
-   el.style.borderColor="rgba(16,185,129,.5)";el.style.background="rgba(16,185,129,.10)";}
- }catch(e){
-  const el=$("aiTestResult");
-  if(el){el.style.display="block";el.innerHTML='<b style="color:#FCA5A5">Failed ✗</b> · '+esc(e.message)+'<br><span style="color:var(--muted)">Common causes: key copied with spaces, billing/API not enabled, CORS blocked by an extension, or no internet.</span>';
-   el.style.borderColor="rgba(239,68,68,.5)";el.style.background="rgba(239,68,68,.10)";}
-  toast("Connection failed: "+e.message,true);
- }finally{if(btn){btn.disabled=false;btn.textContent="🔌 Test connection";}}
-}
+async function proxyHealth(){try{return await IdeaApi.ai.health();}catch(e){return {ok:false,error:e.message};}}
+async function testAiKey(){const h=await proxyHealth();const el=$("aiTestResult");if(!el)return;el.style.display="block";if(h&&h.ok){el.innerHTML='<b style="color:#6EE7B7">Server AI configured ✓</b> · Gemini is managed by the site owner · limit '+h.rateLimitPerMin+'/min';el.style.borderColor="rgba(16,185,129,.5)";el.style.background="rgba(16,185,129,.10)";}else{el.innerHTML='<b style="color:#FCA5A5">Server AI unavailable</b> · '+esc((h&&h.error)||"The site owner must configure Gemini in Vercel.");el.style.borderColor="rgba(239,68,68,.5)";el.style.background="rgba(239,68,68,.10)";}}
 /* Ask the LLM for N brand-new projects as STRICT JSON; validates and normalises every field. */
 async function aiGenerateProjects(domain,count,extra){
  const allowed=["Easy","Medium","Hard"];
@@ -1670,22 +1231,21 @@ async function aiGenerateProjects(domain,count,extra){
 }
 /* Load AI-generated projects the student saved, so they appear in Discover + shortlist like real ones */
 function loadAiProjects(){
- aiProjects=store.get("ip_gen_"+email(),[]);
- aiProjects.forEach(p=>{if(!PROJECTS.some(x=>x.id===p.id)){const q=Object.assign({},p);q.roadmap=ROADMAP;q.hirerScore=p.cx>=4?86:78;q.resumeLine="Built "+p.title;q.interviewTopics=p.skills;q.whyHirers="AI-generated idea matched to your profile — proof you can pick and shape a problem yourself, which interviewers love.";PROJECTS.push(q);}});
+ aiProjects.forEach(p=>{if(typeof p.skills==="string")p.skills=p.skills.split(",").map(x=>x.trim()).filter(Boolean);if(!PROJECTS.some(x=>x.id===p.id)){const q=Object.assign({},p);q.roadmap=ROADMAP;q.hirerScore=p.cx>=4?86:78;q.resumeLine="Built "+p.title;q.interviewTopics=p.skills;q.whyHirers="AI-generated idea matched to your profile — proof you can pick and shape a problem yourself, which interviewers love.";PROJECTS.push(q);}});
 }
 function askBotAbout(id){toggleChat(true);const p=proj(id);lastViewed=p;addMsg("Tell me about: "+p.title,"user");botReply("explain "+p.title);}
 function findProjectIn(text){const t=text.toLowerCase();return PROJECTS.find(p=>t.includes(p.title.toLowerCase())||p.title.toLowerCase().split(" ").filter(w=>w.length>4).some(w=>t.includes(w))&&t.includes(p.domain.toLowerCase().split(" ")[0]))||PROJECTS.find(p=>t.includes(p.title.toLowerCase()));}
-async function botReply(raw){const t=raw.toLowerCase();const name=profile?profile.name.split(" ")[0]:"friend";
+async function botReply(raw){const t=raw.toLowerCase();const name=profile?profile.name.split(" ")[0]:"friend";const generation=accountGeneration;
  const scope=offTopicCheck(t);
  if(scope.off)return botSay("I'm sorry, "+name+" — I can't process that. 🙏\n\nReason: "+scope.reason+"\n\nWhat I CAN help with on IDEA PLOT:\n• Suggest projects for your course & skills\n• Explain any project idea\n• Check if a project fits your level\n• Make a project more innovative\n• Compare your shortlisted ideas\n• Generate ideas from your interests\n• Resume/portfolio tips for your project\n\nTry one of those — I'm great at them! 🤖");
- if(AI_PROXY||(aiConfig.engine!=="builtin"&&aiConfig.key)){
+ if(AI_PROXY){
   const tp=document.createElement("div");tp.className="typing";tp.innerHTML="<i></i><i></i><i></i>";$("chatBody").appendChild(tp);$("chatBody").scrollTop=$("chatBody").scrollHeight;
-  try{const ans=await callLLM(raw);tp.remove();if(ans)return botSay(ans);}
+  try{const ans=await callLLM(raw);tp.remove();if(generation!==accountGeneration)return;if(ans)return botSay(ans);}
   catch(err){
-   tp.remove();
-   const eng=aiConfig.engine==="gemini"?"Gemini":"Claude";
+   tp.remove();if(generation!==accountGeneration)return;
+   const eng="Gemini";
    const hint=err.code==="KEY"
-     ? "The saved API key was rejected. Open 🔑 to update it, or press 🔌 to test."
+     ? "The site owner must check the server AI configuration. Students do not need to enter a key."
      : err.code==="QUOTA"
      ? "The AI quota is used up right now. Try again later."
      : err.code==="BUSY"
@@ -1730,12 +1290,8 @@ async function botReply(raw){const t=raw.toLowerCase();const name=profile?profil
  /* fallback */
  return botSay("I'm sorry, "+name+" — that's outside my IDEA PLOT scope. 🙏\n\nReason: I'm specialized only for this website — project discovery, domains, shortlisting and project guidance — so I can't process unrelated content accurately.\n\nWhat I CAN do:\n• Suggest projects for me — personalized picks\n• Explain a project — what it does & why it matters\n• Is a project right for me? — difficulty fit check\n• Make a project more innovative — feature ideas\n• Compare my shortlisted ideas — side-by-side analysis\n• Generate an idea from my interest — custom concepts\n\nWhat would you like to explore?");}
 /* ================= INIT ================= */
-(function init(){try{syncStatCount();if(!session){document.body.classList.add("locked");}if(session){loadUserData();$("topbar").classList.remove("hidden");$("navAvatar").textContent=(profile?profile.name:session.email).charAt(0).toUpperCase();updateNavCount();
-  if(!profile||!profile.course)go("onboarding");else if(!profile.domains||!profile.domains.length)go("domains");else go("dashboard");}
- else go("login");
- if(window.aiConfig){refreshAiUi();}
- /* responsive dash columns fix */
- const style=document.createElement("style");style.textContent="@media(max-width:820px){#dashCols{grid-template-columns:1fr!important}}";document.head.appendChild(style);}catch(e){console.error("IDEA PLOT init error",e);document.querySelector("#view-login").classList.add("active");}})();
+function handleAuthUrl(){const params=new URLSearchParams(window.location.search);const error=params.get("auth_error");const messages={google_unavailable:"Google sign-in is not configured. Please use email and password.",google_state:"Google sign-in could not be verified. Please try again.",google_failed:"Google sign-in failed. Please try again or use email and password.",google_unverified:"Google did not confirm this email. Please use email and password.",google_existing_password:"This email already has a password account. Please log in with your password."};if(error){toast(messages[error]||"Sign-in failed. Please try again.",true);history.replaceState({},"",window.location.pathname);}if(params.get("reset"))openModal("modalReset");}
+(async function init(){try{syncStatCount();go("login");refreshAiUi();handleAuthUrl();try{const result=await IdeaApi.auth.me();await hydrateUser(result.user);}catch(e){if(e.code!=="AUTH"){const status=$("authStatus");if(status)status.textContent=e.status===503?e.message:"Account service is unavailable. Please try again or contact the site owner.";}else{try{await IdeaApi.health();}catch(h){if(h.status===503){const status=$("authStatus");if(status)status.textContent=h.message||"Account database setup is required.";}}}}const style=document.createElement("style");style.textContent="@media(max-width:820px){#dashCols{grid-template-columns:1fr!important}}";document.head.appendChild(style);}catch(e){console.error("IDEA PLOT init error",e);document.querySelector("#view-login").classList.add("active");}})();
 </script>
 </body>
 </html>
